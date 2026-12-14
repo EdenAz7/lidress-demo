@@ -1,0 +1,1568 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LiDress – דמו</title>
+<meta name="description" content="אב-טיפוס לחיץ של LiDress Showroom – השכרת שמלות בין נשים בישראל. דמו בלבד.">
+<meta name="theme-color" content="#FAF0F1">
+<link rel="icon" type="image/png" href="assets/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%}
+body{background:#F1EBEE;font-family:Heebo,sans-serif;color:#242127}
+.wrap{min-height:100%;display:flex;align-items:center;justify-content:center;gap:48px;padding:24px;box-sizing:border-box}
+#app{position:relative;width:390px;height:844px;flex-shrink:0;border-radius:44px;overflow:hidden;background:#FFFFFF;box-shadow:0 0 0 10px #242127,0 30px 70px rgba(36,33,39,.28)}
+#app>*{width:100%!important;height:100%!important}
+#app a{color:#782345}
+#app fieldset{min-width:0}
+#app input,#app select{min-width:0;max-width:100%}
+#app a:focus-visible,#app button:focus-visible{outline:2px solid #782345;outline-offset:2px}
+.panel{width:270px;display:flex;flex-direction:column;gap:14px}
+.panel img{width:170px;height:auto}
+.panel p{margin:0;font-size:14px;line-height:1.6;color:#6B6470}
+.panel h2{margin:8px 0 0;font-size:15px;font-weight:700}
+.panel ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.panel a{display:block;padding:7px 12px;border-radius:10px;color:#242127;text-decoration:none;font-size:15px}
+.panel a:hover{background:#FAF0F1}
+.panel a[aria-current=page]{background:#782345;color:#FFFFFF;font-weight:600}
+@media (max-width:600px){
+  .wrap{padding:0;display:block}
+  #app{width:100vw;height:100vh;height:100dvh;border-radius:0;box-shadow:none}
+  .panel{display:none}
+}
+</style>
+<script src="vendor/morphdom-umd.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <aside class="panel" aria-label="מסכי הדמו">
+    <img src="assets/logo_full.png" alt="LiDress Showroom">
+    <p>אב-טיפוס לחיץ להמחשה בלבד. אין תשלום אמיתי, והשמות, המחירים והתמונות הם לדוגמה.</p>
+    <h2>מסלול שוכרת</h2>
+    <ul>
+<li><a href="#/Main" data-go="Main">פתיחה</a></li>
+<li><a href="#/Login" data-go="Login">כניסה ואימות</a></li>
+<li><a href="#/Home" data-go="Home">בית</a></li>
+<li><a href="#/Catalog" data-go="Catalog">קטלוג וסינון</a></li>
+<li><a href="#/Swipe" data-go="Swipe">גילוי ב-Swipe</a></li>
+<li><a href="#/Dress" data-go="Dress">פרטי שמלה</a></li>
+<li><a href="#/Dates" data-go="Dates">בחירת תאריכים</a></li>
+<li><a href="#/Summary" data-go="Summary">סיכום בקשה</a></li>
+<li><a href="#/Sent" data-go="Sent">הבקשה נשלחה</a></li>
+<li><a href="#/Orders" data-go="Orders">הזמנות</a></li>
+<li><a href="#/OrderPay" data-go="OrderPay">הזמנה ותשלום</a></li>
+<li><a href="#/Favorites" data-go="Favorites">מועדפים</a></li>
+<li><a href="#/Profile" data-go="Profile">פרופיל אישי</a></li>
+    </ul>
+    <h2>מסלול משכירה</h2>
+    <ul>
+<li><a href="#/LenderRequest" data-go="LenderRequest">בקשה נכנסת</a></li>
+<li><a href="#/Closet" data-go="Closet">הארון שלי</a></li>
+<li><a href="#/Publish" data-go="Publish">פרסום – מחיר ותנאים</a></li>
+    </ul>
+  </aside>
+  <div id="app" role="region" aria-label="מסך האפליקציה"></div>
+</div>
+<template id="tpl-Main">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #FAF0F1; font-family: Heebo, sans-serif; color: #242127; display: flex; flex-direction: column; align-items: center; padding: 0 24px 40px">
+  <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px">
+    <img src="assets/logo_full.png" alt="LiDress Showroom – שמלה לי, שמלה לך." style="width: 290px; height: auto; display: block">
+    <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #6B6470; text-align: center; max-width: 280px">שמלות לאירועים, מהארון של נשים אחרות. שוכרות, לובשות ומחזירות.</p>
+  </div>
+  <div style="width: 100%; display: flex; flex-direction: column; gap: 12px">
+    <a href="Login.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 16px; background: #782345; color: #FFFFFF; font-size: 17px; font-weight: 600; text-decoration: none">התחילי</a>
+    <a href="Home.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 16px; border: 1.5px solid #782345; color: #782345; font-size: 17px; font-weight: 600; text-decoration: none; box-sizing: border-box">להמשיך כאורחת</a>
+    <p style="margin: 4px 0 0; font-size: 13px; color: #6B6470; text-align: center">אורחת יכולה לראות את כל הקטלוג. לשמירה ולהזמנה צריך להתחבר.</p>
+  </div>
+</div>
+</template>
+<template id="tpl-Login">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: Heebo, sans-serif; color: #242127; display: flex; flex-direction: column">
+  <header style="height: 56px; display: flex; align-items: center; padding: 0 8px">
+    <a href="Main.dc.html" aria-label="חזרה" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #242127">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+  </header>
+
+  <sc-if value="{{ isPhone }}" hint-placeholder-val="{{ true }}">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; padding: 8px 24px 32px; gap: 20px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h1 style="margin: 0; font-size: 24px; font-weight: 700">כניסה או הרשמה</h1>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #6B6470">נשלח קוד חד-פעמי במסרון לנייד שלך.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="phone" style="font-size: 14px; font-weight: 500">מספר נייד</label>
+        <input id="phone" type="tel" inputmode="tel" dir="ltr" placeholder="050-000-0000" style="height: 52px; border: 1.5px solid #8A838E; border-radius: 14px; padding: 0 16px; font-size: 18px; font-family: Heebo, sans-serif; text-align: right; box-sizing: border-box">
+        <span style="font-size: 13px; color: #6B6470">מספר ישראלי שמתחיל ב-05</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5">
+          <input type="checkbox" checked="{{ terms }}" onChange="{{ toggleTerms }}" style="width: 20px; height: 20px; margin: 1px 0 0; accent-color: #782345; flex-shrink: 0">
+          <span>קראתי ואני מאשרת את <a href="#">תנאי השימוש</a>, <a href="#">מדיניות הפרטיות</a> ו<a href="#">כללי הקהילה</a> (חובה)</span>
+        </label>
+        <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5">
+          <input type="checkbox" style="width: 20px; height: 20px; margin: 1px 0 0; accent-color: #782345; flex-shrink: 0">
+          <span>אשמח לקבל עדכונים ומבצעים במסרון ובמייל (לא חובה, אפשר לבטל בכל רגע)</span>
+        </label>
+      </div>
+      <div style="flex-grow: 1"></div>
+      <button type="button" onClick="{{ sendCode }}" style="height: 52px; border: none; border-radius: 16px; background: {{ sendBg }}; color: #FFFFFF; font-size: 17px; font-weight: 600; font-family: Heebo, sans-serif; cursor: pointer">שליחת קוד</button>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6B6470; text-align: center">המידע נשמר לפי מדיניות הפרטיות. כתובת מדויקת לא מוצגת בפרופיל הציבורי.</p>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isCode }}" hint-placeholder-val="{{ false }}">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; padding: 8px 24px 32px; gap: 20px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h1 style="margin: 0; font-size: 24px; font-weight: 700">הקלידי את הקוד</h1>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #6B6470">שלחנו קוד בן 6 ספרות ל-<span dir="ltr">050-•••-4567</span></p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="otp" style="font-size: 14px; font-weight: 500">קוד אימות</label>
+        <input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" placeholder="••••••" style="height: 60px; border: 1.5px solid #8A838E; border-radius: 14px; padding: 0 16px; font-size: 28px; letter-spacing: 14px; text-align: center; font-family: Heebo, sans-serif; box-sizing: border-box">
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px">
+        <span style="color: #6B6470">שליחה חוזרת בעוד 0:45</span>
+        <button type="button" onClick="{{ changePhone }}" style="min-height: 44px; border: none; background: none; color: #782345; font-size: 14px; font-weight: 600; font-family: Heebo, sans-serif; cursor: pointer; padding: 0">שינוי מספר</button>
+      </div>
+      <div style="flex-grow: 1"></div>
+      <a href="Home.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 16px; background: #782345; color: #FFFFFF; font-size: 17px; font-weight: 600; text-decoration: none">אימות וכניסה</a>
+    </div>
+  </sc-if>
+</div>
+</template>
+<template id="tpl-Home">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: Heebo, sans-serif; color: #242127; display: flex; flex-direction: column; overflow: hidden">
+  <header style="height: 60px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 8px; border-bottom: 1px solid #F6F5F7">
+    <img src="assets/logo_word.png" alt="LiDress Showroom" style="height: 34px; width: auto; display: block; margin-right: 4px">
+    <div style="display: flex; gap: 2px">
+      <a href="Orders.dc.html" aria-label="צ׳אטים" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #242127">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+      </a>
+      <a href="Orders.dc.html" aria-label="התראות, 1 חדשה" style="position: relative; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #242127">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        <span style="position: absolute; top: 11px; left: 12px; width: 9px; height: 9px; border-radius: 50%; background: #A33343; border: 2px solid #FFFFFF"></span>
+      </a>
+    </div>
+  </header>
+
+  <main style="flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 22px; padding: 14px 16px 24px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <a href="Catalog.dc.html" style="height: 50px; border-radius: 25px; background: #F6F5F7; display: flex; align-items: center; gap: 10px; padding: 0 16px; text-decoration: none; color: #6B6470; font-size: 15px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#242127" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM21 21l-4.35-4.35"></path></svg>
+        חיפוש שמלה, צבע או מותג
+      </a>
+      <div style="display: flex; gap: 8px">
+        <a href="Catalog.dc.html" style="flex: 1; height: 44px; border: 1px solid #8A838E; border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: #242127; font-size: 14px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18"></path></svg>
+          תאריך האירוע
+        </a>
+        <a href="Catalog.dc.html" style="flex: 1; height: 44px; border: 1px solid #8A838E; border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: #242127; font-size: 14px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0zM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path></svg>
+          אזור: מרכז
+        </a>
+      </div>
+    </div>
+
+    <section style="height: 196px; border-radius: 20px; background: #FAF0F1; display: flex; overflow: hidden; flex-shrink: 0">
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 18px 18px 18px 8px">
+        <h2 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 700; color: #242127">השמלה לאירוע הבא שלך כבר בארון של מישהי</h2>
+        <a href="Catalog.dc.html" style="align-self: flex-start; height: 44px; padding: 0 18px; border-radius: 22px; background: #782345; color: #FFFFFF; display: flex; align-items: center; font-size: 15px; font-weight: 600; text-decoration: none">לקטלוג</a>
+      </div>
+      <img src="assets/banner.jpg" alt="" style="width: 150px; height: 196px; object-fit: cover; display: block">
+    </section>
+
+    <section aria-label="קטגוריות" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{ cats }}" as="c" hint-placeholder-count="5">
+        <a href="Catalog.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #242127; font-size: 13px">
+          <span style="width: 58px; height: 58px; border-radius: 50%; background: #F3DCE0; display: flex; align-items: center; justify-content: center; color: #782345">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2l1 4h4l1-4M10 6 8 11l-4 11h16l-4-11-2-5M8 11h8"></path></svg>
+          </span>
+          {{ c }}
+        </a>
+      </sc-for>
+    </section>
+
+    <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <a href="Publish.dc.html" style="height: 64px; border-radius: 16px; border: 1px solid #ECE8EE; display: flex; align-items: center; gap: 10px; padding: 0 14px; text-decoration: none; color: #242127; font-size: 15px; font-weight: 600">
+        <span style="width: 36px; height: 36px; border-radius: 50%; background: #782345; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+        לפרסם שמלה
+      </a>
+      <a href="Orders.dc.html" style="height: 64px; border-radius: 16px; border: 1px solid #ECE8EE; display: flex; align-items: center; gap: 10px; padding: 0 14px; text-decoration: none; color: #242127; font-size: 15px; font-weight: 600">
+        <span style="width: 36px; height: 36px; border-radius: 50%; background: #F3DCE0; color: #782345; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18"></path></svg></span>
+        ההזמנות שלי
+      </a>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 700">שמלות חדשות</h2>
+        <a href="Catalog.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: none; min-height: 44px; display: flex; align-items: center">הצג הכל</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <sc-for list="{{ dresses }}" as="d" hint-placeholder-count="4">
+          <div style="position: relative; display: flex; flex-direction: column">
+            <a href="Dress.dc.html" style="display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #242127">
+              <img src="{{ d.img }}" alt="{{ d.name }}" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; display: block; background: #F6F5F7">
+              <span style="font-size: 15px; font-weight: 500; line-height: 1.3">{{ d.name }}</span>
+              <span style="font-size: 16px; font-weight: 700">{{ d.price }} ₪ <span style="font-size: 13px; font-weight: 400; color: #6B6470">לאירוע</span></span>
+              <span style="font-size: 13px; color: #6B6470">מידה {{ d.size }} · {{ d.city }}</span>
+            </a>
+            <button type="button" onClick="{{ d.toggle }}" aria-label="{{ d.favLabel }}" aria-pressed="{{ d.pressed }}" style="position: absolute; top: 8px; left: 8px; width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; cursor: pointer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="{{ d.fill }}" stroke="{{ d.stroke }}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+
+  <dc-import name="BottomNav" active="home" hint-size="390px,84px"></dc-import>
+</div>
+</template>
+<template id="tpl-Catalog">
+<div dir="rtl" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: Heebo, sans-serif; color: #242127; display: flex; flex-direction: column; overflow: hidden">
+  <header style="flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px 16px 10px; border-bottom: 1px solid #F6F5F7">
+    <div style="display: flex; gap: 8px; align-items: center">
+      <label for="q" style="flex: 1; height: 48px; border-radius: 24px; background: #F6F5F7; display: flex; align-items: center; gap: 8px; padding: 0 14px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#242127" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM21 21l-4.35-4.35"></path></svg>
+        <input id="q" type="search" aria-label="חיפוש" placeholder="חיפוש שמלה, צבע או מותג" style="flex: 1; border: none; background: transparent; font-size: 15px; font-family: Heebo, sans-serif; color: #242127; min-width: 0">
+      </label>
+      <button type="button" onClick="{{ openFilter }}" aria-label="סינון, 2 פעילים" style="position: relative; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #8A838E; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #242127">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path></svg>
+        <span style="position: absolute; top: -2px; left: -2px; min-width: 18px; height: 18px; border-radius: 9px; background: #782345; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span>
+      </button>
+    </div>
+    <div role="tablist" aria-label="סוג אירוע" style="display: flex; gap: 8px; overflow-x: auto">
+      <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+        <button type="button" role="tab" aria-selected="{{ c.sel }}" onClick="{{ c.pick }}" style="flex-shrink: 0; height: 36px; padding: 0 16px; border-radius: 18px; border: 1.5px solid {{ c.border }}; background: {{ c.bg }}; color: {{ c.color }}; font-size: 14px; font-weight: 600; font-family: Heebo, sans-serif; cursor: pointer">{{ c.label }}</button>
+      </sc-for>
+    </div>
+  </header>
+
+  <main style="flex-grow: 1; overflow-y: auto; padding: 12px 16px 20px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px">
+      <span style="color: #6B6470">8 שמלות · מידה 36–38 · מרכז</span>
+      <button type="button" style="min-height: 40px; border: none; background: none; font-size: 14px; font-weight: 600; color: #242127; font-family: Heebo, sans-serif; display: flex; align-items: center; gap: 4px; cursor: pointer">מיון: חדש
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px">
+      <sc-for list="{{ dresses }}" as="d" hint-placeholder-count="8">
+        <div style="position: relative">
+          <a href="Dress.dc.html" style="display: flex; flex-direction: column; gap: 5px; text-decoration: none; color: #242127">
+            <img src="{{ d.img }}" alt="{{ d.name }}" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; display: block; background: #F6F5F7">
+            <span style="font-size: 15px; font-weight: 500; line-height: 1.3">{{ d.name }}</span>
+            <span style="font-size: 16px; font-weight: 700">{{ d.price }} ₪ <span style="font-size: 13px; font-weight: 400; color: #6B6470">לאירוע</span></span>
+            <span style="font-size: 13px; color: #6B6470">מידה {{ d.size }} · {{ d.city }}</span>
+          </a>
+          <button type="button" onClick="{{ d.toggle }}" aria-label="{{ d.favLabel }}" aria-pressed="{{ d.pressed }}" style="position: absolute; top: 8px; left: 8px; width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="{{ d.fill }}" stroke="{{ d.stroke }}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
+        </div>
+      </sc-for>
+    </div>
+  </main>
+
+  <dc-import name="BottomNav" active="search" hint-size="390px,84px"></dc-import>
+
+  <sc-if value="{{ showFilter }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(36,33,39,0.45); display: flex; flex-direction: column; justify-content: flex-end">
+      <section role="dialog" aria-label="סינון ומיון" style="height: 700px; max-height: 94%; background: #FFFFFF; border-radius: 24px 24px 0 0; display: flex; flex-direction: column">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px 6px 20px">
+          <h2 style="margin: 0; font-size: 20px; font-weight: 700; padding-right: 8px">סינון</h2>
+          <button type="button" onClick="{{ closeFilter }}" aria-label="סגירה בלי שינוי" style="width: 48px; height: 48px; border: none; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #242127">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+          </button>
+        </div>
+        <div style="flex-grow: 1; overflow-y: auto; padding: 4px 20px 16px; display: flex; flex-direction: column; gap: 20px">
+          <fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+            <legend style="font-size: 16px; font-weight: 600; padding: 0; margin-bottom: 10px">מידה</legend>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <sc-for list="{{ sizes }}" as="s" hint-placeholder-count="8">
+                <button type="button" aria-pressed="{{ s.sel }}" onClick="{{ s.pick }}" style="min-width: 52px; height: 40px; border-radius: 12px; border: 1.5px solid {{ s.border }}; background: {{ s.bg }}; color: {{ s.color }}; font-size: 14px; font-weight: 600; font-family: Heebo, sans-serif; cursor: pointer">{{ s.label }}</button>
+              </sc-for>
+            </div>
+          </fieldset>
+          <fieldset style="border: none; margin: 0; padding: 0">
+            <legend style="font-size: 16px; font-weight: 600; padding: 0; margin-bottom: 10px">אורך ושרוול</legend>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px">
+              <span style="height: 38px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #8A838E; display: flex; align-items: center">מקסי</span>
+              <span style="height: 38px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #8A838E; display: flex; align-items: center">מידי</span>
+              <span style="height: 38px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #8A838E; display: flex; align-items: center">שרוול ארוך</span>
+              <span style="height: 38px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #8A838E; display: flex; align-items: center">שרוול קצר</span>
+              <span style="height: 38px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #8A838E; display: flex; align-items: center">סגנון צנוע</span>
+            </div>
+          </fieldset>
+          <fieldset style="border: none; margin: 0; padding: 0">
+            <legend style="font-size: 16px; font-weight: 600; padding: 0; margin-bottom: 10px">צבע</legend>
+            <div style="display: flex; gap: 12px">
+              <span title="שחור" style="width: 32px; height: 32px; border-radius: 50%; background: #1C1B1F; border: 1px solid #8A838E"></span>
+              <span title="ורוד" style="width: 32px; height: 32px; border-radius: 50%; background: #E99BAA; border: 1px solid #8A838E"></span>
+              <span title="כסוף" style="width: 32px; height: 32px; border-radius: 50%; background: #C9C6CC; border: 1px solid #8A838E"></span>
+              <span title="שמפניה" style="width: 32px; height: 32px; border-radius: 50%; background: #E8D3B9; border: 1px solid #8A838E"></span>
+              <span title="בורדו" style="width: 32px; height: 32px; border-radius: 50%; background: #782345; border: 1px solid #8A838E"></span>
+              <span title="לבן" style="width: 32px; height: 32px; border-radius: 50%; background: #FFFFFF; border: 1px solid #8A838E"></span>
+            </div>
+          </fieldset>
+          <fieldset style="border: none; margin: 0; padding: 0">
+            <legend style="font-size: 16px; font-weight: 600; padding: 0; margin-bottom: 10px">מחיר לאירוע (₪)</legend>
+            <div style="display: flex; gap: 10px; align-items: center">
+              <input aria-label="מחיר מינימום" inputmode="numeric" placeholder="מ-" style="flex: 1; min-width: 0; height: 46px; border: 1.5px solid #8A838E; border-radius: 12px; padding: 0 12px; font-size: 15px; font-family: Heebo, sans-serif">
+              <span aria-hidden="true">–</span>
+              <input aria-label="מחיר מקסימום" inputmode="numeric" placeholder="עד" style="flex: 1; min-width: 0; height: 46px; border: 1.5px solid #8A838E; border-radius: 12px; padding: 0 12px; font-size: 15px; font-family: Heebo, sans-serif">
+            </div>
+          </fieldset>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">אזור
+              <select style="height: 46px; border: 1.5px solid #8A838E; border-radius: 12px; padding: 0 10px; font-size: 15px; font-family: Heebo, sans-serif; background: #FFFFFF"><option>מרכז</option><option>שרון</option><option>ירושלים</option><option>צפון</option><option>חיפה</option><option>דרום</option></select>
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">תאריך האירוע
+              <input type="date" style="height: 46px; border: 1.5px solid #8A838E; border-radius: 12px; padding: 0 10px; font-size: 15px; font-family: Heebo, sans-serif; box-sizing: border-box">
+            </label>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; padding: 12px 20px 28px; border-top: 1px solid #ECE8EE">
+          <button type="button" onClick="{{ resetFilter }}" style="height: 52px; padding: 0 20px; border-radius: 16px; border: 1.5px solid #782345; background: #FFFFFF; color: #782345; font-size: 16px; font-weight: 600; font-family: Heebo, sans-serif; cursor: pointer">איפוס</button>
+          <button type="button" onClick="{{ closeFilter }}" style="flex: 1; height: 52px; border-radius: 16px; border: none; background: #782345; color: #FFFFFF; font-size: 16px; font-weight: 600; font-family: Heebo, sans-serif; cursor: pointer">הצגת 8 תוצאות</button>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+</div>
+</template>
+<template id="tpl-Swipe">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #FAF0F1; font-family: Heebo, sans-serif; color: #242127; display: flex; flex-direction: column; overflow: hidden">
+  <header style="height: 60px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 20px 0 8px">
+    <h1 style="margin: 0; font-size: 22px; font-weight: 700">גילוי שמלות</h1>
+    <a href="Catalog.dc.html" aria-label="סינון משותף עם הקטלוג" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #242127">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path></svg>
+    </a>
+  </header>
+
+  <main style="flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 4px 24px 12px; gap: 18px">
+    <sc-if value="{{ hasCard }}" hint-placeholder-val="{{ true }}">
+      <div style="position: relative; width: 100%; max-width: 342px; height: 540px">
+        <div aria-hidden="true" style="position: absolute; top: 16px; right: 18px; left: 18px; bottom: -14px; border-radius: 24px; background: #F3DCE0"></div>
+        <div aria-hidden="true" style="position: absolute; top: 8px; right: 8px; left: 8px; bottom: -6px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 2px 10px rgba(36,33,39,0.06)"></div>
+        <a href="Dress.dc.html" aria-label="{{ card.aria }}" style="position: absolute; inset: 0; border-radius: 24px; background: #FFFFFF; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: #242127; box-shadow: 0 6px 20px rgba(36,33,39,0.10)">
+          <img src="{{ card.img }}" alt="" style="width: 100%; height: 440px; object-fit: cover; display: block; background: #F6F5F7">
+          <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 18px">
+            <span style="font-size: 18px; font-weight: 600">{{ card.name }}</span>
+            <span style="font-size: 15px; color: #6B6470"><strong style="color: #242127; font-weight: 700">{{ card.price }} ₪</strong> לאירוע · מידה {{ card.size }} · {{ card.city }}</span>
+          </div>
+        </a>
+      </div>
+      <div style="display: flex; gap: 36px; align-items: center">
+        <button type="button" onClick="{{ skip }}" aria-label="דילוג" style="width: 68px; height: 68px; border-radius: 50%; border: 1.5px solid #8A838E; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #242127">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+        <button type="button" onClick="{{ save }}" aria-label="שמירה במועדפים" style="width: 76px; height: 76px; border-radius: 50%; border: none; background: #782345; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #FFFFFF">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        </button>
+      </div>
+      <p role="status" style="margin: 0; font-size: 14px; color: #6B6470; text-align: center">{{ hint }}</p>
+    </sc-if>
+    <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+      <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 0 12px">
+        <span style="width: 88px; height: 88px; border-radius: 50%; background: #F3DCE0; display: flex; align-items: center; justify-content: center; color: #782345">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h9a2 2 0 0 1 2 2v12M6 7h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"></path></svg>
+        </span>
+        <h2 style="margin: 0; font-size: 20px; font-weight: 700">עברת על כל השמלות שמתאימות לסינון</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #6B6470">אפשר להרחיב מידות או אזור, או לראות את מה ששמרת.</p>
+        <a href="Catalog.dc.html" style="height: 50px; padding: 0 24px; border-radius: 16px; background: #782345; color: #FFFFFF; display: flex; align-items: center; font-size: 16px; font-weight: 600; text-decoration: none">שינוי סינון</a>
+        <a href="Favorites.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600">למועדפים ({{ saved }})</a>
+        <button type="button" onClick="{{ restart }}" style="min-height: 44px; border: none; background: none; font-size: 14px; color: #6B6470; font-family: Heebo, sans-serif; cursor: pointer; text-decoration: underline">להתחיל מחדש</button>
+      </div>
+    </sc-if>
+  </main>
+
+  <dc-import name="BottomNav" active="swipe" hint-size="390px,84px"></dc-import>
+</div>
+</template>
+<template id="tpl-Dress">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: Heebo, sans-serif; color: #242127; display: flex; flex-direction: column; overflow: hidden">
+  <main style="flex-grow: 1; overflow-y: auto">
+    <div style="position: relative; height: 430px; background: #F6F5F7">
+      <img src="{{ photo }}" alt="{{ photoAlt }}" style="width: 100%; height: 430px; object-fit: cover; display: block">
+      <div style="position: absolute; top: 12px; right: 12px; left: 12px; display: flex; justify-content: space-between">
+        <a href="Catalog.dc.html" aria-label="חזרה" style="width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; color: #242127">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        </a>
+        <div style="display: flex; gap: 8px">
+          <button type="button" aria-label="שיתוף" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; color: #242127; cursor: pointer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"></path></svg>
+          </button>
+          <button type="button" onClick="{{ toggleFav }}" aria-label="{{ favLabel }}" aria-pressed="{{ favPressed }}" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="{{ favFill }}" stroke="{{ favStroke }}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div style="position: absolute; bottom: 12px; right: 0; left: 0; display: flex; justify-content: center; gap: 6px">
+        <sc-for list="{{ dots }}" as="dot" hint-placeholder-count="2">
+          <button type="button" onClick="{{ dot.pick }}" aria-label="{{ dot.label }}" style="width: 28px; height: 28px; border: none; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+            <span style="width: {{ dot.w }}; height: 8px; border-radius: 4px; background: {{ dot.bg }}; display: block; box-shadow: 0 0 0 1px rgba(36,33,39,0.25)"></span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h1 style="margin: 0; font-size: 24px; font-weight: 700">שמלת ערב נוצצת</h1>
+        <p style="margin: 0; font-size: 22px; font-weight: 700">550 ₪ <span style="font-size: 15px; font-weight: 400; color: #6B6470">לאירוע, עד 3 ימים · יום נוסף 80 ₪</span></p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px">
+        <span style="padding: 6px 12px; border-radius: 10px; background: #F6F5F7">מידה 38 (מתאימה ל-36–38)</span>
+        <span style="padding: 6px 12px; border-radius: 10px; background: #F6F5F7">גזרת A</span>
+        <span style="padding: 6px 12px; border-radius: 10px; background: #F6F5F7">כסוף</span>
+        <span style="padding: 6px 12px; border-radius: 10px; background: #F6F5F7">מקסי · כתפיות</span>
+        <span style="padding: 6px 12px; border-radius: 10px; background: #F6F5F7">מצב: כמו חדשה</span>
+      </div>
+
+      <p style="margin: 0; font-size: 16px; line-height: 1.6">שמלת פאייטים בגוון כסוף-שמפניה עם חצאית מלאה. נלבשה פעמיים. אורך עד הרצפה עם עקב של 8 ס״מ.</p>
+
+      <section style="border: 1px solid #ECE8EE; border-radius: 16px; padding: 4px 16px">
+        <div style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #ECE8EE">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#782345" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <div style="font-size: 15px; line-height: 1.5"><strong style="font-weight: 600">פיקדון 700 ₪</strong><br><span style="color: #6B6470">תפיסת מסגרת באשראי יום-יומיים לפני המסירה. זה לא חיוב, והמסגרת משתחררת אחרי אישור ההחזרה.</span></div>
+        </div>
+        <div style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #ECE8EE">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#782345" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M12 2.7c-2.5 3-6 6.6-6 10.3a6 6 0 0 0 12 0c0-3.7-3.5-7.3-6-10.3z"></path></svg>
+          <div style="font-size: 15px; line-height: 1.5"><strong style="font-weight: 600">ניקוי כלול במחיר</strong><br><span style="color: #6B6470">מחזירים בלי ניקוי. המשכירה דואגת לניקוי יבש.</span></div>
+        </div>
+        <div style="display: flex; gap: 12px; padding: 12px 0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#782345" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0zM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path></svg>
+          <div style="font-size: 15px; line-height: 1.5"><strong style="font-weight: 600">איסוף עצמי, צפון תל אביב</strong><br><span style="color: #6B6470">הכתובת המדויקת נשלחת רק אחרי תשלום.</span></div>
+        </div>
+      </section>
+
+      <section style="display: flex; align-items: center; gap: 12px">
+        <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 50%; background: #F3DCE0; color: #782345; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700">נ</span>
+        <div style="flex-grow: 1; display: flex; flex-direction: column">
+          <span style="font-size: 16px; font-weight: 600">נועה</span>
+          <span style="font-size: 14px; color: #6B6470">תל אביב · 4 שמלות פעילות · עונה תוך שעות</span>
+        </div>
+      </section>
+
+      <div style="display: flex; gap: 16px; font-size: 14px">
+        <a href="Orders.dc.html" style="min-height: 44px; display: flex; align-items: center; font-weight: 600">שאלה למשכירה</a>
+        <a href="#" style="min-height: 44px; display: flex; align-items: center; color: #6B6470">דיווח על הפריט</a>
+      </div>
+    </div>
+  </main>
+
+  <footer style="flex-shrink: 0; display: flex; align-items: center; gap: 14px; padding: 12px 20px 26px; border-top: 1px solid #ECE8EE; background: #FFFFFF">
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 18px; font-weight: 700">550 ₪</span>
+      <span style="font-size: 13px; color: #6B6470">+ פיקדון 700 ₪ בנפרד</span>
+    </div>
+    <a href="Dates.dc.html" style="flex-grow: 1; height: 52px; border-radius: 16px; background: #782345; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; text-decoration: none">בקשת השכרה</a>
+  </footer>
+</div>
+</template>
+<template id="tpl-Dates">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: Heebo, sans-serif; color: #242127; display: flex; flex-direction: column; overflow: hidden">
+  <header style="height: 60px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 8px; border-bottom: 1px solid #F6F5F7">
+    <a href="Dress.dc.html" aria-label="חזרה" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #242127">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 700">בחירת תאריכים</h1>
+  </header>
+
+  <main style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; gap: 12px; align-items: center">
+      <img src="assets/d_silver.jpg" alt="" style="width: 52px; height: 68px; border-radius: 10px; object-fit: cover">
+      <div style="display: flex; flex-direction: column">
+        <span style="font-size: 16px; font-weight: 600">שמלת ערב נוצצת</span>
+        <span style="font-size: 14px; color: #6B6470">550 ₪ לאירוע עד 3 ימים · יום נוסף 80 ₪</span>
+      </div>
+    </div>
+
+    <section aria-label="לוח זמינות" style="border: 1px solid #ECE8EE; border-radius: 18px; padding: 8px 6px 12px">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 2px 6px">
+        <button type="button" aria-label="החודש הקודם" style="width: 44px; height: 44px; border: none; background: none; display: flex; align-items: center; justify-content: center; color: #242127; cursor: pointer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        </button>
+        <h2 style="margin: 0; font-size: 17px; font-weight: 700">ינואר 2027</h2>
+        <button type="button" aria-label="החודש הבא" style="width: 44px; height: 44px; border: none; background: none; display: flex; align-items: center; justify-content: center; color: #242127; cursor: pointer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+        </button>
+      </div>
+      <div dir="rtl" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; justify-items: center">
+        <sc-for list="{{ heads }}" as="h" hint-placeholder-count="7">
+          <abbr title="{{ h.full }}" style="font-size: 13px; color: #6B6470; text-decoration: none; height: 24px; display: flex; align-items: center">{{ h.s }}</abbr>
+        </sc-for>
+        <sc-for list="{{ cells }}" as="c" hint-placeholder-count="35">
+          <button type="button" onClick="{{ c.pick }}" disabled="{{ c.disabled }}" aria-label="{{ c.aria }}" aria-hidden="{{ c.hidden }}" style="width: 46px; height: 44px; border-radius: 12px; border: {{ c.border }}; background: {{ c.bg }}; color: {{ c.color }}; font-size: 15px; font-weight: {{ c.weight }}; text-decoration: {{ c.deco }}; font-family: Heebo, sans-serif; cursor: pointer; padding: 0">{{ c.n }}</button>
+        </sc-for>
+      </div>
+      <ul style="list-style: none; margin: 10px 8px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: #242127">
+        <li style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 4px; background: #782345"></span>התחלה וסיום</li>
+        <li style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 4px; background: #E99BAA"></span>ימי ההשכרה</li>
+        <li style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 4px; background: #F6F5F7; border: 1px solid #8A838E"></span><s>תפוס</s></li>
+        <li style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 4px; border: 1.5px dashed #6B6470"></span>הכנה וניקוי</li>
+      </ul>
+    </section>
+
+    <section aria-live="polite" style="border-radius: 16px; background: #FAF0F1; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+      <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; color: #A33343; font-weight: 600">{{ error }}</p>
+      </sc-if>
+      <sc-if value="{{ hasRange }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; justify-content: space-between"><span style="font-weight: 600">{{ rangeText }}</span><span>{{ days }} ימים</span></div>
+        <div style="display: flex; justify-content: space-between"><span>דמי השכרה (עד 3 ימים)</span><span>550 ₪</span></div>
+        <sc-if value="{{ hasExtra }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; justify-content: space-between"><span>{{ extraDays }} ימים נוספים × 80 ₪</span><span>{{ extraCost }} ₪</span></div>
+        </sc-if>
+        <div style="display: flex; justify-content: space-between; color: #6B6470"><span>פיקדון (תפיסת מסגרת, לא חיוב)</span><span>700 ₪</span></div>
+      </sc-if>
+      <sc-if value="{{ needEnd }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; color: #6B6470">בחרי עכשיו את יום ההחזרה.</p>
+      </sc-if>
+    </section>
+  </main>
+
+  <footer style="flex-shrink: 0; display: flex; align-items: center; gap: 14px; padding: 12px 20px 26px; border-top: 1px solid #ECE8EE">
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 13px; color: #6B6470">לתשלום אחרי אישור</span>
+      <span style="font-size: 19px; font-weight: 700">{{ total }} ₪</span>
+    </div>
+    <a href="{{ nextHref }}" aria-disabled="{{ nextDisabled }}" style="flex-grow: 1; height: 52px; border-radius: 16px; background: {{ nextBg }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; text-decoration: none">המשך לסיכום</a>
+  </footer>
+</div>
+</template>
+<template id="tpl-Summary">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: Heebo, sans-serif; color: #242127; display: flex; flex-direction: column; overflow: hidden">
+  <header style="height: 60px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 8px; border-bottom: 1px solid #F6F5F7">
+    <a href="Dates.dc.html" aria-label="חזרה" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #242127">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 700">סיכום בקשת השכרה</h1>
+  </header>
+
+  <main style="flex-grow: 1; overflow-y: auto; padding: 16px 16px 20px; display: flex; flex-direction: column; gap: 14px">
+    <section style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 16px; border: 1px solid #ECE8EE">
+      <img src="assets/d_silver.jpg" alt="" style="width: 64px; height: 84px; border-radius: 12px; object-fit: cover">
+      <div style="display: flex; flex-direction: column; gap: 2px; font-size: 14px">
+        <span style="font-size: 16px; font-weight: 600">שמלת ערב נוצצת</span>
+        <span>ו׳ 22 – א׳ 24 בינואר 2027 · 3 ימים</span>
+        <span style="color: #6B6470">איסוף עצמי, צפון תל אביב · ניקוי כלול</span>
+      </div>
+    </section>
+
+    <section style="border-radius: 16px; background: #FAF0F1; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+      <h2 style="margin: 0 0 2px; font-size: 16px; font-weight: 700">פירוט מחיר</h2>
+      <div style="display: flex; justify-content: space-between"><span>דמי השכרה (עד 3 ימים)</span><span>550 ₪</span></div>
+      <div style="display: flex; justify-content: space-between"><span>דמי שירות</span><span>0 ₪</span></div>
+      <div style="display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid #F3DCE0; font-weight: 700; font-size: 17px"><span>לתשלום אחרי אישור</span><span>550 ₪</span></div>
+      <div style="display: flex; justify-content: space-between; color: #6B6470; font-size: 14px"><span>פיקדון, בנפרד</span><span>700 ₪</span></div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6B6470">הפיקדון נתפס כמסגרת באשראי יום-יומיים לפני המסירה ומשתחרר אחרי אישור ההחזרה. הוא לא חיוב.</p>
+    </section>
+
+    <section style="border-radius: 16px; border: 1px solid #ECE8EE; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.5">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700">מה קורה עכשיו</h2>
+      <ol style="margin: 0; padding: 0 18px 0 0; display: flex; flex-direction: column; gap: 4px">
+        <li>הבקשה נשלחת לנועה. עדיין אין חיוב.</li>
+        <li>נועה עונה תוך 24 שעות לכל היותר.</li>
+        <li>אחרי אישור יש לך 12 שעות לשלם, ואז ההזמנה סופית.</li>
+      </ol>
+      <p style="margin: 0; color: #6B6470">מדיניות ביטול: [נוסח מדיניות הביטול, ממתין לאישור משפטי]</p>
+    </section>
+
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">הודעה לנועה (לא חובה)
+      <textarea rows="3" placeholder="למשל: האירוע בערב, אשמח לאסוף ביום חמישי" style="border: 1.5px solid #8A838E; border-radius: 14px; padding: 10px 12px; font-size: 15px; font-family: Heebo, sans-serif; resize: none"></textarea>
+    </label>
+    <span style="font-size: 12px; color: #6B6470; margin-top: -8px">מספרי טלפון וקישורים מוסתרים עד התשלום, כדי לשמור על שתיכן.</span>
+
+    <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5">
+      <input type="checkbox" checked="{{ agree }}" onChange="{{ toggle }}" style="width: 20px; height: 20px; margin: 1px 0 0; accent-color: #782345; flex-shrink: 0">
+      <span>קראתי ואני מסכימה ל<a href="#">תנאי ההשכרה</a> ול<a href="#">מדיניות הביטול</a></span>
+    </label>
+  </main>
+
+  <footer style="flex-shrink: 0; padding: 12px 20px 26px; border-top: 1px solid #ECE8EE">
+    <a href="{{ href }}" aria-disabled="{{ disabled }}" style="height: 52px; border-radius: 16px; background: {{ bg }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; text-decoration: none">שליחת בקשה</a>
+  </footer>
+</div>
+</template>
+<template id="tpl-Sent">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: Heebo, sans-serif; color: #242127; display: flex; flex-direction: column; padding: 0 24px 32px">
+  <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center">
+    <span style="width: 96px; height: 96px; border-radius: 50%; background: #F3DCE0; display: flex; align-items: center; justify-content: center; color: #782345">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"></path></svg>
+    </span>
+    <h1 style="margin: 0; font-size: 26px; font-weight: 700">הבקשה נשלחה לנועה</h1>
+    <span style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border-radius: 16px; background: #FBF1DC; color: #7D5400; font-size: 14px; font-weight: 600">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6v6l4 2"></path></svg>
+      ממתינה לאישור
+    </span>
+    <p style="margin: 0; font-size: 16px; line-height: 1.6; max-width: 310px">זו עוד לא הזמנה סופית, ולא חייבנו אותך. נעדכן אותך כשנועה תענה, תוך 24 שעות לכל היותר.</p>
+    <div style="width: 100%; border-radius: 16px; background: #F6F5F7; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; text-align: right; box-sizing: border-box">
+      <div style="display: flex; justify-content: space-between"><span style="color: #6B6470">מספר בקשה</span><span dir="ltr" style="font-weight: 600">LD-10482</span></div>
+      <div style="display: flex; justify-content: space-between"><span style="color: #6B6470">שמלה</span><span>שמלת ערב נוצצת</span></div>
+      <div style="display: flex; justify-content: space-between"><span style="color: #6B6470">תאריכים</span><span>22–24 בינואר 2027</span></div>
+      <div style="display: flex; justify-content: space-between"><span style="color: #6B6470">לתשלום אחרי אישור</span><span>550 ₪</span></div>
+    </div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <a href="Orders.dc.html" style="height: 52px; border-radius: 16px; background: #782345; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; text-decoration: none">צפייה בבקשה</a>
+    <a href="Home.dc.html" style="height: 52px; border-radius: 16px; border: 1.5px solid #782345; color: #782345; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; text-decoration: none; box-sizing: border-box">חזרה לבית</a>
+  </div>
+</div>
+</template>
+<template id="tpl-Orders">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: Heebo, sans-serif; color: #242127; display: flex; flex-direction: column; overflow: hidden">
+  <header style="flex-shrink: 0; padding: 14px 16px 0; display: flex; flex-direction: column; gap: 12px">
+    <h1 style="margin: 0; font-size: 24px; font-weight: 700">ההזמנות שלי</h1>
+    <div role="tablist" aria-label="סוג הזמנות" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #F6F5F7; border-radius: 14px; padding: 4px">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+        <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="height: 44px; border: none; border-radius: 11px; background: {{ t.bg }}; color: {{ t.color }}; font-size: 15px; font-weight: 600; font-family: Heebo, sans-serif; cursor: pointer; box-shadow: {{ t.shadow }}">{{ t.label }}</button>
+      </sc-for>
+    </div>
+  </header>
+
+  <main style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 20px; display: flex; flex-direction: column; gap: 12px">
+    <sc-for list="{{ cards }}" as="c" hint-placeholder-count="2">
+      <a href="{{ c.href }}" style="display: flex; gap: 12px; padding: 12px; border-radius: 18px; border: 1px solid #ECE8EE; text-decoration: none; color: #242127">
+        <img src="{{ c.img }}" alt="" style="width: 76px; height: 100px; border-radius: 12px; object-fit: cover; flex-shrink: 0">
+        <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+          <span style="align-self: flex-start; height: 26px; padding: 0 10px; border-radius: 13px; background: {{ c.sBg }}; color: {{ c.sColor }}; font-size: 13px; font-weight: 600; display: flex; align-items: center">{{ c.status }}</span>
+          <span style="font-size: 16px; font-weight: 600">{{ c.name }}</span>
+          <span style="font-size: 14px; color: #6B6470">{{ c.meta }}</span>
+          <span style="font-size: 14px; font-weight: 600; color: #782345; display: flex; align-items: center; gap: 4px">{{ c.next }}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+          </span>
+        </div>
+      </a>
+    </sc-for>
+    <p style="margin: 8px 0 0; font-size: 13px; color: #6B6470; text-align: center">הזמנות שהסתיימו מופיעות בלשונית ״עבר״ בהמשך.</p>
+  </main>
+
+  <dc-import name="BottomNav" active="me" hint-size="390px,84px"></dc-import>
+</div>
+</template>
+<template id="tpl-OrderPay">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: Heebo, sans-serif; color: #242127; display: flex; flex-direction: column; overflow: hidden">
+  <header style="height: 60px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 8px; border-bottom: 1px solid #F6F5F7">
+    <a href="Orders.dc.html" aria-label="חזרה להזמנות" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #242127">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 700">הזמנה <span dir="ltr">LD-10482</span></h1>
+  </header>
+
+  <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+    <main style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 14px">
+      <section style="display: flex; gap: 12px; align-items: center">
+        <img src="assets/d_silver.jpg" alt="" style="width: 56px; height: 74px; border-radius: 10px; object-fit: cover">
+        <div style="display: flex; flex-direction: column; font-size: 14px">
+          <span style="font-size: 16px; font-weight: 600">שמלת ערב נוצצת</span>
+          <span style="color: #6B6470">22–24 בינואר 2027 · נועה, תל אביב</span>
+        </div>
+      </section>
+
+      <ol aria-label="שלבי ההזמנה" style="list-style: none; margin: 0; padding: 12px 14px; border-radius: 16px; background: #F6F5F7; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+          <li style="display: flex; gap: 10px; align-items: center">
+            <span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: {{ s.dotBg }}; border: {{ s.dotBorder }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; box-sizing: border-box">{{ s.mark }}</span>
+            <span style="font-weight: {{ s.weight }}">{{ s.label }}</span>
+            <span style="margin-right: auto; color: #6B6470; font-size: 13px">{{ s.note }}</span>
+          </li>
+        </sc-for>
+      </ol>
+
+      <section style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 700">סיכום</h2>
+        <div style="display: flex; justify-content: space-between"><span>דמי השכרה (עד 3 ימים)</span><span>550 ₪</span></div>
+        <div style="display: flex; justify-content: space-between"><span>דמי שירות</span><span>0 ₪</span></div>
+        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 17px; padding-top: 8px; border-top: 1px solid #ECE8EE"><span>לחיוב עכשיו</span><span>550 ₪</span></div>
+        <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6B6470">פיקדון 700 ₪ ייתפס כמסגרת באשראי ב-20–21 בינואר, ולא יחויב אם השמלה תחזור כמו שנמסרה.</p>
+      </section>
+
+      <fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+        <legend style="font-size: 17px; font-weight: 700; padding: 0; margin-bottom: 8px">אמצעי תשלום</legend>
+        <sc-for list="{{ methods }}" as="m" hint-placeholder-count="4">
+          <label style="display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 14px; border-radius: 14px; border: 1.5px solid {{ m.border }}; background: {{ m.bg }}; font-size: 15px; font-weight: 500; cursor: pointer">
+            <input type="radio" name="pm" checked="{{ m.on }}" onChange="{{ m.pick }}" style="width: 20px; height: 20px; margin: 0; accent-color: #782345">
+            {{ m.label }}
+          </label>
+        </sc-for>
+        <p style="margin: 0; font-size: 13px; color: #6B6470">התשלום עובר דרך ספק סליקה מאובטח. פרטי הכרטיס לא נשמרים ב-LiDress.</p>
+      </fieldset>
+    </main>
+    <footer style="flex-shrink: 0; padding: 12px 20px 26px; border-top: 1px solid #ECE8EE; display: flex; flex-direction: column; gap: 6px">
+      <button type="button" onClick="{{ pay }}" disabled="{{ loading }}" style="height: 52px; border: none; border-radius: 16px; background: {{ payBg }}; color: #FFFFFF; font-size: 17px; font-weight: 600; font-family: Heebo, sans-serif; cursor: pointer">{{ payLabel }}</button>
+      <span style="font-size: 13px; color: #7D5400; text-align: center">אפשר לשלם עד היום 18:40. אחרי זה הבקשה פוקעת.</span>
+    </footer>
+  </sc-if>
+
+  <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+    <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 24px 32px">
+      <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center">
+        <span style="width: 96px; height: 96px; border-radius: 50%; background: #E3F0E8; display: flex; align-items: center; justify-content: center; color: #32664E">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+        </span>
+        <h2 role="status" style="margin: 0; font-size: 26px; font-weight: 700">ההזמנה סופית</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6">שילמת 550 ₪. התאריכים נחסמו עבורך ביומן של נועה.</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #6B6470">הכתובת המדויקת ופרטי הקשר של נועה זמינים עכשיו בצ׳אט. מומלץ לצלם את השמלה במסירה.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <a href="Orders.dc.html" style="height: 52px; border-radius: 16px; background: #782345; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; text-decoration: none">לתיאום מסירה בצ׳אט</a>
+        <a href="Orders.dc.html" style="height: 52px; border-radius: 16px; border: 1.5px solid #782345; color: #782345; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; text-decoration: none; box-sizing: border-box">חזרה להזמנות</a>
+      </div>
+    </main>
+  </sc-if>
+</div>
+</template>
+<template id="tpl-Favorites">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: Heebo, sans-serif; color: #242127; display: flex; flex-direction: column; overflow: hidden">
+  <header style="flex-shrink: 0; padding: 14px 16px 6px; display: flex; flex-direction: column; gap: 4px">
+    <h1 style="margin: 0; font-size: 24px; font-weight: 700">מועדפים</h1>
+    <p style="margin: 0; font-size: 14px; color: #6B6470">{{ countText }}</p>
+  </header>
+  <main style="flex-grow: 1; overflow-y: auto; padding: 10px 16px 20px">
+    <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px">
+        <sc-for list="{{ items }}" as="d" hint-placeholder-count="4">
+          <div style="position: relative">
+            <a href="Dress.dc.html" style="display: flex; flex-direction: column; gap: 5px; text-decoration: none; color: #242127">
+              <img src="{{ d.img }}" alt="{{ d.name }}" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; display: block; opacity: {{ d.opacity }}">
+              <span style="font-size: 15px; font-weight: 500">{{ d.name }}</span>
+              <span style="font-size: 16px; font-weight: 700">{{ d.price }} ₪ <span style="font-size: 13px; font-weight: 400; color: #6B6470">לאירוע</span></span>
+              <span style="font-size: 13px; font-weight: 600; color: {{ d.availColor }}">{{ d.avail }}</span>
+            </a>
+            <button type="button" onClick="{{ d.remove }}" aria-label="הסרה מהמועדפים" style="position: absolute; top: 8px; left: 8px; width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; cursor: pointer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#782345" stroke="#782345" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+      <div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 700">עוד לא שמרת שמלות</h2>
+        <p style="margin: 0; font-size: 15px; color: #6B6470">לחצי על הלב בשמלה שאהבת, והיא תחכה לך כאן.</p>
+        <a href="Catalog.dc.html" style="height: 50px; padding: 0 24px; border-radius: 16px; background: #782345; color: #FFFFFF; display: flex; align-items: center; font-size: 16px; font-weight: 600; text-decoration: none">גלי שמלות</a>
+      </div>
+    </sc-if>
+  </main>
+  <dc-import name="BottomNav" active="fav" hint-size="390px,84px"></dc-import>
+</div>
+</template>
+<template id="tpl-Profile">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: Heebo, sans-serif; color: #242127; display: flex; flex-direction: column; overflow: hidden">
+  <main style="flex-grow: 1; overflow-y: auto; padding: 20px 16px 20px; display: flex; flex-direction: column; gap: 18px">
+    <section style="display: flex; align-items: center; gap: 14px">
+      <span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #F3DCE0; color: #782345; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700">י</span>
+      <div style="flex-grow: 1; display: flex; flex-direction: column">
+        <h1 style="margin: 0; font-size: 22px; font-weight: 700">יעל</h1>
+        <span style="font-size: 14px; color: #6B6470">ירושלים · חברה מדצמבר 2026</span>
+      </div>
+      <a href="#" style="min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 600">עריכה</a>
+    </section>
+
+    <a href="Publish.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: #FAF0F1; text-decoration: none; color: #242127">
+      <span style="width: 40px; height: 40px; border-radius: 50%; background: #782345; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+      <span style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 600">יש לך שמלה בארון?</span><span style="font-size: 14px; color: #6B6470">פרסמי אותה והרוויחי מכל השכרה</span></span>
+    </a>
+
+    <nav aria-label="תפריט אישי">
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+        <sc-for list="{{ items }}" as="it" hint-placeholder-count="8">
+          <li style="border-bottom: 1px solid #ECE8EE">
+            <a href="{{ it.href }}" style="display: flex; align-items: center; gap: 14px; min-height: 56px; text-decoration: none; color: {{ it.color }}; font-size: 16px">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ it.d }}"></path></svg>
+              <span style="flex-grow: 1">{{ it.label }}</span>
+              <span style="font-size: 13px; color: #6B6470">{{ it.badge }}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6470" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+            </a>
+          </li>
+        </sc-for>
+      </ul>
+    </nav>
+    <p style="margin: 0; font-size: 12px; color: #6B6470; text-align: center">LiDress · גרסה 0.1 (אב-טיפוס)</p>
+  </main>
+  <dc-import name="BottomNav" active="me" hint-size="390px,84px"></dc-import>
+</div>
+</template>
+<template id="tpl-LenderRequest">
+<div dir="rtl" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: Heebo, sans-serif; color: #242127; display: flex; flex-direction: column; overflow: hidden">
+  <header style="height: 60px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 8px; border-bottom: 1px solid #F6F5F7">
+    <a href="Orders.dc.html" aria-label="חזרה להזמנות" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #242127">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 700">בקשה חדשה</h1>
+  </header>
+
+  <main style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 14px">
+    <sc-if value="{{ isPending }}" hint-placeholder-val="{{ true }}">
+      <p style="margin: 0; padding: 10px 14px; border-radius: 12px; background: #FBF1DC; color: #7D5400; font-size: 14px; font-weight: 600">יש לענות עד מחר 14:00, אחרת הבקשה פוקעת.</p>
+    </sc-if>
+    <sc-if value="{{ isApproved }}" hint-placeholder-val="{{ false }}">
+      <p role="status" style="margin: 0; padding: 10px 14px; border-radius: 12px; background: #E3F0E8; color: #32664E; font-size: 14px; font-weight: 600">אישרת. למאיה יש 12 שעות לשלם, ובינתיים התאריכים שמורים לה.</p>
+    </sc-if>
+    <sc-if value="{{ isDeclined }}" hint-placeholder-val="{{ false }}">
+      <p role="status" style="margin: 0; padding: 10px 14px; border-radius: 12px; background: #F8E3E6; color: #A33343; font-size: 14px; font-weight: 600">דחית את הבקשה. מאיה קיבלה הודעה, ולא חויבה.</p>
+    </sc-if>
+
+    <section style="display: flex; gap: 12px; align-items: center">
+      <img src="assets/d_pink.jpg" alt="" style="width: 64px; height: 84px; border-radius: 12px; object-fit: cover">
+      <div style="display: flex; flex-direction: column; gap: 2px; font-size: 14px">
+        <span style="font-size: 16px; font-weight: 600">שמלת פוקסיה עם שסע</span>
+        <span>ו׳ 29 – א׳ 31 בינואר 2027 · 3 ימים</span>
+        <span style="color: #32664E; font-weight: 600">פנוי ביומן, כולל יום הכנה לפני ואחרי</span>
+      </div>
+    </section>
+
+    <section style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid #ECE8EE">
+      <span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: #F3DCE0; color: #782345; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700">מ</span>
+      <div style="display: flex; flex-direction: column; font-size: 14px">
+        <span style="font-size: 16px; font-weight: 600">מאיה</span>
+        <span style="color: #6B6470">חולון · הצטרפה בנובמבר 2026 · טלפון מאומת</span>
+      </div>
+    </section>
+
+    <blockquote style="margin: 0; padding: 12px 14px; border-radius: 16px; background: #F6F5F7; font-size: 15px; line-height: 1.5">״היי! החתונה של אחי ב-30 בינואר. אפשר לאסוף ביום שישי בבוקר?״</blockquote>
+
+    <section style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+      <h2 style="margin: 0; font-size: 17px; font-weight: 700">מה תקבלי</h2>
+      <div style="display: flex; justify-content: space-between"><span>דמי השכרה</span><span>420.00 ₪</span></div>
+      <div style="display: flex; justify-content: space-between; color: #6B6470"><span>עמלת LiDress (18%)</span><span>‎−75.60 ₪</span></div>
+      <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 17px; padding-top: 8px; border-top: 1px solid #ECE8EE"><span>נטו משוער</span><span>344.40 ₪</span></div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6B6470">הסכום עובר אלייך אחרי ההחזרה, לפי לוח ההעברות של ספק התשלומים. [מועד ההעברה ועמלות הסליקה: ממתין להחלטה]</p>
+    </section>
+  </main>
+
+  <sc-if value="{{ isPending }}" hint-placeholder-val="{{ true }}">
+    <footer style="flex-shrink: 0; display: flex; gap: 10px; padding: 12px 20px 26px; border-top: 1px solid #ECE8EE">
+      <button type="button" onClick="{{ askDecline }}" style="flex: 1; height: 52px; border-radius: 16px; border: 1.5px solid #782345; background: #FFFFFF; color: #782345; font-size: 17px; font-weight: 600; font-family: Heebo, sans-serif; cursor: pointer">דחייה</button>
+      <button type="button" onClick="{{ askApprove }}" style="flex: 2; height: 52px; border-radius: 16px; border: none; background: #782345; color: #FFFFFF; font-size: 17px; font-weight: 600; font-family: Heebo, sans-serif; cursor: pointer">אישור הבקשה</button>
+    </footer>
+  </sc-if>
+  <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+    <footer style="flex-shrink: 0; padding: 12px 20px 26px; border-top: 1px solid #ECE8EE">
+      <a href="Orders.dc.html" style="height: 52px; border-radius: 16px; border: 1.5px solid #782345; color: #782345; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; text-decoration: none; box-sizing: border-box">חזרה להזמנות</a>
+    </footer>
+  </sc-if>
+
+  <sc-if value="{{ confirming }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(36,33,39,0.45); display: flex; align-items: center; justify-content: center; padding: 24px">
+      <section role="alertdialog" aria-label="{{ confirmTitle }}" style="width: 100%; background: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 19px; font-weight: 700">{{ confirmTitle }}</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #6B6470">{{ confirmText }}</p>
+        <div style="display: flex; gap: 10px; margin-top: 4px">
+          <button type="button" onClick="{{ cancel }}" style="flex: 1; height: 48px; border-radius: 14px; border: 1.5px solid #8A838E; background: #FFFFFF; color: #242127; font-size: 16px; font-weight: 600; font-family: Heebo, sans-serif; cursor: pointer">ביטול</button>
+          <button type="button" onClick="{{ confirm }}" style="flex: 1; height: 48px; border-radius: 14px; border: none; background: #782345; color: #FFFFFF; font-size: 16px; font-weight: 600; font-family: Heebo, sans-serif; cursor: pointer">{{ confirmBtn }}</button>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+</div>
+</template>
+<template id="tpl-Closet">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: Heebo, sans-serif; color: #242127; display: flex; flex-direction: column; overflow: hidden">
+  <header style="flex-shrink: 0; padding: 0 8px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #F6F5F7">
+    <div style="height: 60px; display: flex; align-items: center; gap: 4px">
+      <a href="Profile.dc.html" aria-label="חזרה" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #242127">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+      <h1 style="margin: 0; font-size: 20px; font-weight: 700; flex-grow: 1">הארון שלי</h1>
+      <a href="Publish.dc.html" style="height: 40px; padding: 0 14px; margin-left: 8px; border-radius: 20px; background: #782345; color: #FFFFFF; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; text-decoration: none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+        הוספת שמלה
+      </a>
+    </div>
+    <div role="tablist" aria-label="סטטוס פרסום" style="display: flex; gap: 8px; padding: 0 8px 12px; overflow-x: auto">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+        <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: 18px; border: 1.5px solid {{ t.border }}; background: {{ t.bg }}; color: {{ t.color }}; font-size: 14px; font-weight: 600; font-family: Heebo, sans-serif; cursor: pointer">{{ t.label }}</button>
+      </sc-for>
+    </div>
+  </header>
+
+  <main style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 20px; display: flex; flex-direction: column; gap: 12px">
+    <sc-for list="{{ items }}" as="it" hint-placeholder-count="2">
+      <article style="display: flex; gap: 12px; padding: 12px; border-radius: 18px; border: 1px solid #ECE8EE">
+        <img src="{{ it.img }}" alt="" style="width: 76px; height: 100px; border-radius: 12px; object-fit: cover; flex-shrink: 0">
+        <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+          <span style="align-self: flex-start; height: 26px; padding: 0 10px; border-radius: 13px; background: {{ it.sBg }}; color: {{ it.sColor }}; font-size: 13px; font-weight: 600; display: flex; align-items: center">{{ it.status }}</span>
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">{{ it.name }}</h2>
+          <span style="font-size: 14px; color: #6B6470">{{ it.meta }}</span>
+          <div style="display: flex; gap: 14px; margin-top: 2px; font-size: 14px; font-weight: 600">
+            <a href="{{ it.href1 }}" style="min-height: 36px; display: flex; align-items: center">{{ it.a1 }}</a>
+            <a href="Publish.dc.html" style="min-height: 36px; display: flex; align-items: center">עריכה</a>
+            <a href="#" style="min-height: 36px; display: flex; align-items: center; color: #6B6470">{{ it.a3 }}</a>
+          </div>
+        </div>
+      </article>
+    </sc-for>
+    <p style="margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: #6B6470; text-align: center">אי אפשר למחוק שמלה עם הזמנה פעילה. השהיה לא מבטלת הזמנות קיימות.</p>
+  </main>
+  <dc-import name="BottomNav" active="me" hint-size="390px,84px"></dc-import>
+</div>
+</template>
+<template id="tpl-Publish">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: Heebo, sans-serif; color: #242127; display: flex; flex-direction: column; overflow: hidden">
+  <header style="flex-shrink: 0; padding: 0 8px 12px; border-bottom: 1px solid #F6F5F7; display: flex; flex-direction: column; gap: 8px">
+    <div style="height: 56px; display: flex; align-items: center; justify-content: space-between">
+      <h1 style="margin: 0 12px 0 0; font-size: 20px; font-weight: 700">פרסום שמלה</h1>
+      <a href="Closet.dc.html" aria-label="יציאה, הטיוטה תישמר" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #242127">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </a>
+    </div>
+    <div style="padding: 0 12px; display: flex; flex-direction: column; gap: 6px">
+      <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px">
+        <span style="height: 4px; border-radius: 2px; background: #782345"></span>
+        <span style="height: 4px; border-radius: 2px; background: #782345"></span>
+        <span style="height: 4px; border-radius: 2px; background: #782345"></span>
+        <span style="height: 4px; border-radius: 2px; background: #ECE8EE"></span>
+        <span style="height: 4px; border-radius: 2px; background: #ECE8EE"></span>
+      </div>
+      <span style="font-size: 13px; color: #6B6470">שלב 3 מתוך 5: מחיר ותנאים</span>
+    </div>
+  </header>
+
+  <main style="flex-grow: 1; overflow-y: auto; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">מחיר לאירוע (עד 3 ימים)
+        <span style="position: relative; display: flex">
+          <input inputmode="numeric" value="{{ price }}" onChange="{{ setPrice }}" style="width: 100%; height: 50px; border: 1.5px solid {{ priceBorder }}; border-radius: 14px; padding: 0 14px 0 34px; font-size: 17px; font-family: Heebo, sans-serif; box-sizing: border-box">
+          <span aria-hidden="true" style="position: absolute; left: 14px; top: 14px; font-size: 16px; color: #6B6470">₪</span>
+        </span>
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">יום נוסף
+        <span style="position: relative; display: flex">
+          <input inputmode="numeric" value="80" style="width: 100%; height: 50px; border: 1.5px solid #8A838E; border-radius: 14px; padding: 0 14px 0 34px; font-size: 17px; font-family: Heebo, sans-serif; box-sizing: border-box">
+          <span aria-hidden="true" style="position: absolute; left: 14px; top: 14px; font-size: 16px; color: #6B6470">₪</span>
+        </span>
+      </label>
+    </div>
+    <sc-if value="{{ priceError }}" hint-placeholder-val="{{ false }}">
+      <p role="alert" style="margin: -8px 0 0; font-size: 13px; color: #A33343; font-weight: 600">הכניסי מחיר בין 50 ל-5,000 ₪.</p>
+    </sc-if>
+
+    <section aria-live="polite" style="border-radius: 16px; background: #FAF0F1; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+      <div style="display: flex; justify-content: space-between"><span>מחיר לשוכרת</span><span>{{ priceText }} ₪</span></div>
+      <div style="display: flex; justify-content: space-between; color: #6B6470"><span>עמלת LiDress (18%)</span><span>‎−{{ fee }} ₪</span></div>
+      <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 17px; padding-top: 6px; border-top: 1px solid #F3DCE0"><span>נטו משוער לך</span><span>{{ net }} ₪</span></div>
+    </section>
+
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">פיקדון
+      <span style="position: relative; display: flex">
+        <input inputmode="numeric" value="500" style="width: 100%; height: 50px; border: 1.5px solid #8A838E; border-radius: 14px; padding: 0 14px 0 34px; font-size: 17px; font-family: Heebo, sans-serif; box-sizing: border-box">
+        <span aria-hidden="true" style="position: absolute; left: 14px; top: 14px; font-size: 16px; color: #6B6470">₪</span>
+      </span>
+      <span style="font-size: 13px; font-weight: 400; color: #6B6470">נתפס כמסגרת באשראי של השוכרת לפני המסירה. [תקרת פיקדון: לפי ספק התשלומים]</span>
+    </label>
+
+    <fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+      <legend style="font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 8px">ניקוי</legend>
+      <sc-for list="{{ cleaning }}" as="c" hint-placeholder-count="2">
+        <label style="display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 14px; border-radius: 14px; border: 1.5px solid {{ c.border }}; background: {{ c.bg }}; font-size: 15px; cursor: pointer">
+          <input type="radio" name="clean" checked="{{ c.on }}" onChange="{{ c.pick }}" style="width: 20px; height: 20px; margin: 0; accent-color: #782345">
+          {{ c.label }}
+        </label>
+      </sc-for>
+    </fieldset>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">עיר לאיסוף
+        <select style="height: 50px; border: 1.5px solid #8A838E; border-radius: 14px; padding: 0 10px; font-size: 15px; font-family: Heebo, sans-serif; background: #FFFFFF"><option>ירושלים</option><option>מבשרת ציון</option><option>בית שמש</option></select>
+      </label>
+      <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">אופן מסירה
+        <span style="height: 50px; border-radius: 14px; background: #F6F5F7; display: flex; align-items: center; padding: 0 12px; font-weight: 400; font-size: 15px">איסוף עצמי</span>
+      </div>
+    </div>
+    <span style="font-size: 13px; color: #6B6470; margin-top: -8px">משלוח יתווסף בהמשך. הכתובת המדויקת נחשפת רק לשוכרת ששילמה.</span>
+  </main>
+
+  <footer style="flex-shrink: 0; display: flex; gap: 10px; padding: 12px 20px 26px; border-top: 1px solid #ECE8EE">
+    <a href="Closet.dc.html" style="flex: 1; height: 52px; border-radius: 16px; border: 1.5px solid #782345; color: #782345; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; text-decoration: none; box-sizing: border-box">שמירת טיוטה</a>
+    <a href="Closet.dc.html" style="flex: 1.4; height: 52px; border-radius: 16px; background: #782345; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; text-decoration: none">המשך לזמינות</a>
+  </footer>
+</div>
+</template>
+<template id="tpl-BottomNav">
+<nav dir="rtl" aria-label="ניווט ראשי" style="width: 100%; height: 84px; box-sizing: border-box; background: #FFFFFF; border-top: 1px solid #ECE8EE; font-family: Heebo, sans-serif; display: flex; justify-content: space-around; align-items: flex-start; padding: 8px 6px 18px">
+  <sc-for list="{{ items }}" as="item" hint-placeholder-count="5">
+    <a href="{{ item.href }}" aria-current="{{ item.current }}" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; min-height: 52px; text-decoration: none; color: {{ item.color }}; font-size: 12px; font-weight: {{ item.weight }}">
+      <span style="display: flex; align-items: center; justify-content: center; width: 52px; height: 30px; border-radius: 15px; background: {{ item.pill }}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ item.d }}"></path></svg>
+      </span>
+      <span>{{ item.label }}</span>
+    </a>
+  </sc-for>
+</nav>
+</template>
+<script>
+/* LiDress demo runtime: renders the screen templates (holes, sc-for, sc-if, dc-import) into the page. */
+(function () {
+  'use strict';
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var HOLE = /\{\{\s*([^}]*?)\s*\}\}/g;
+  var handlers = [];
+  var current = null;
+  var pending = false;
+
+  function DCLogic(props) { this.props = props || {}; this.state = {}; this._mounted = true; }
+  DCLogic.prototype.setState = function (patch) {
+    if (!this._mounted) return;
+    var p = typeof patch === 'function' ? patch(this.state, this.props) : patch;
+    this.state = Object.assign({}, this.state, p);
+    schedule();
+  };
+  DCLogic.prototype.forceUpdate = function () { schedule(); };
+  window.DCLogic = DCLogic;
+
+  function lit(expr, scope) {
+    expr = (expr || '').trim();
+    if (expr === 'true') return true;
+    if (expr === 'false') return false;
+    if (expr === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(expr)) return Number(expr);
+    if (/^(['"]).*\1$/.test(expr)) return expr.slice(1, -1);
+    var parts = expr.split('.');
+    var v = scope[parts[0]];
+    for (var i = 1; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function whole(str) { var m = /^\s*\{\{\s*([^}]*?)\s*\}\}\s*$/.exec(str || ''); return m ? m[1] : null; }
+  function interp(str, scope) { return str.replace(HOLE, function (_, e) { var v = lit(e, scope); return v == null ? '' : String(v); }); }
+  function camel(s) { return s.replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); }); }
+  function reg(fn) { handlers.push(fn); return String(handlers.length - 1); }
+  function fixHref(v) {
+    var m = /^\/?([A-Za-z0-9_]+)\.dc\.html$/.exec(v);
+    return m ? '#/' + m[1] : v;
+  }
+
+  function renderNodes(nodes, scope, out) { for (var i = 0; i < nodes.length; i++) renderNode(nodes[i], scope, out); }
+
+  function renderNode(n, scope, out) {
+    if (n.nodeType === 3) { out.appendChild(document.createTextNode(interp(n.nodeValue, scope))); return; }
+    if (n.nodeType !== 1) return;
+    var tag = n.localName;
+    if (tag === 'sc-for') {
+      var list = lit(whole(n.getAttribute('list')), scope) || [];
+      var as = n.getAttribute('as') || 'item';
+      list.forEach(function (item, i) { var s = Object.create(scope); s[as] = item; s.$index = i; renderNodes(n.childNodes, s, out); });
+      return;
+    }
+    if (tag === 'sc-if') { if (lit(whole(n.getAttribute('value')), scope)) renderNodes(n.childNodes, scope, out); return; }
+    if (tag === 'dc-import') {
+      var props = {};
+      Array.prototype.forEach.call(n.attributes, function (a) {
+        if (a.name === 'name' || a.name.indexOf('hint-') === 0) return;
+        var w = whole(a.value);
+        props[camel(a.name)] = w != null ? lit(w, scope) : a.value;
+      });
+      var child = renderComponent(n.getAttribute('name'), props, null);
+      if (child) out.appendChild(child);
+      return;
+    }
+    var isSvg = n.namespaceURI === SVGNS;
+    var el = isSvg ? document.createElementNS(SVGNS, n.localName) : document.createElement(tag);
+    Array.prototype.forEach.call(n.attributes, function (a) {
+      var name = a.name, val = a.value, w = whole(val);
+      if (/^on[a-z]+$/.test(name)) {
+        var fn = w != null ? lit(w, scope) : null;
+        if (typeof fn === 'function') el.setAttribute('data-on-' + name.slice(2), reg(fn));
+        return;
+      }
+      if (w != null) {
+        var v = lit(w, scope);
+        if (name === 'checked' || name === 'disabled' || name === 'selected') {
+          if (v) el.setAttribute(name, '');
+          if (name === 'checked') { el.checked = !!v; el.setAttribute('data-ctl', '1'); }
+          return;
+        }
+        if (name === 'value') {
+          var sv = v == null ? '' : String(v);
+          el.setAttribute('value', sv); el.value = sv; el.setAttribute('data-ctl', '1');
+          return;
+        }
+        if (v == null) return;
+        val = String(v);
+      } else {
+        val = interp(val, scope);
+      }
+      if (name === 'href' && tag === 'a') val = fixHref(val);
+      el.setAttribute(name, val);
+    });
+    renderNodes(n.childNodes, scope, el);
+    out.appendChild(el);
+  }
+
+  function renderComponent(name, props, inst) {
+    var def = window.__DEF[name];
+    if (!def) return null;
+    var c = inst || new def.cls(props || {});
+    if (props) c.props = props;
+    var vals = c.renderVals ? c.renderVals() : {};
+    var scope = Object.assign({}, vals);
+    var frag = document.createDocumentFragment();
+    renderNodes(document.getElementById('tpl-' + name).content.childNodes, scope, frag);
+    return frag.firstElementChild;
+  }
+
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    Promise.resolve().then(function () { pending = false; renderCurrent(); });
+  }
+
+  function renderCurrent() {
+    var app = document.getElementById('app');
+    handlers = [];
+    var el = renderComponent(current.name, current.inst.props, current.inst);
+    el.setAttribute('data-screen', current.name);
+    var old = app.firstElementChild;
+    if (!old || old.getAttribute('data-screen') !== current.name) {
+      app.replaceChildren(el);
+      return;
+    }
+    morphdom(old, el, {
+      onBeforeElUpdated: function (from, to) {
+        var t = from.tagName;
+        if ((t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') && !to.hasAttribute('data-ctl')) {
+          if (from.type === 'checkbox' || from.type === 'radio') to.checked = from.checked;
+          else to.value = from.value;
+        }
+        return true;
+      }
+    });
+  }
+
+  function route() {
+    var name = location.hash.replace(/^#\/?/, '') || 'Main';
+    if (!window.__DEF[name] || name === 'BottomNav') name = 'Main';
+    if (current && current.inst) {
+      current.inst._mounted = false;
+      if (current.inst.componentWillUnmount) current.inst.componentWillUnmount();
+    }
+    var inst = new window.__DEF[name].cls({});
+    inst._mounted = true;
+    current = { name: name, inst: inst };
+    renderCurrent();
+    document.title = 'LiDress – ' + window.__DEF[name].title;
+    var links = document.querySelectorAll('.panel a[data-go]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('data-go') === name) links[i].setAttribute('aria-current', 'page');
+      else links[i].removeAttribute('aria-current');
+    }
+  }
+
+  function fire(attr, e) {
+    var t = e.target.closest ? e.target.closest('[' + attr + ']') : null;
+    if (!t || !document.getElementById('app').contains(t) || t.disabled) return false;
+    var fn = handlers[+t.getAttribute(attr)];
+    if (fn) fn(e);
+    return true;
+  }
+
+  function fitDesktop() {
+    var app = document.getElementById('app');
+    if (window.innerWidth <= 600) { app.style.zoom = ''; return; }
+    var s = Math.min(1, (window.innerHeight - 48) / 864);
+    app.style.zoom = s < 1 ? String(s) : '';
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var app = document.getElementById('app');
+    app.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (a && a.getAttribute('href') === '#') e.preventDefault();
+      fire('data-on-click', e);
+    });
+    app.addEventListener('input', function (e) {
+      var t = e.target;
+      if ((t.tagName === 'INPUT' && t.type !== 'checkbox' && t.type !== 'radio') || t.tagName === 'TEXTAREA') fire('data-on-change', e);
+    });
+    app.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.type === 'checkbox' || t.type === 'radio' || t.tagName === 'SELECT') fire('data-on-change', e);
+    });
+    window.addEventListener('hashchange', route);
+    window.addEventListener('resize', fitDesktop);
+    fitDesktop();
+    route();
+  });
+})();
+
+</script>
+<script>
+window.__DEF = {};
+window.__DEF["Main"] = { title: "פתיחה", cls: (function () {
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+return Component;
+})() };
+window.__DEF["Login"] = { title: "כניסה ואימות", cls: (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 'phone', terms: true }; }
+  renderVals() {
+    const s = this.state;
+    return {
+      isPhone: s.step === 'phone',
+      isCode: s.step === 'code',
+      terms: s.terms,
+      sendBg: s.terms ? '#782345' : '#B0A9B4',
+      toggleTerms: () => this.setState({ terms: !s.terms }),
+      sendCode: () => { if (s.terms) this.setState({ step: 'code' }); },
+      changePhone: () => this.setState({ step: 'phone' })
+    };
+  }
+}
+return Component;
+})() };
+window.__DEF["Home"] = { title: "בית", cls: (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { favs: { silver: true } }; }
+  renderVals() {
+    const favs = this.state.favs;
+    const base = [
+      { id: 'silver', name: 'שמלת ערב נוצצת', price: 550, size: 38, city: 'תל אביב', img: 'assets/d_silver.jpg' },
+      { id: 'mauve', name: 'שמלת סאטן מוקה', price: 450, size: 36, city: 'רמת גן', img: 'assets/d_mauve.jpg' },
+      { id: 'pink', name: 'שמלת פוקסיה עם שסע', price: 420, size: 36, city: 'ראשון לציון', img: 'assets/d_pink.jpg' },
+      { id: 'lilac', name: 'שמלת וולנים לילך', price: 400, size: 34, city: 'באר שבע', img: 'assets/d_lilac.jpg' }
+    ];
+    const dresses = base.map((d) => {
+      const on = !!favs[d.id];
+      return { ...d, fill: on ? '#782345' : 'none', stroke: on ? '#782345' : '#242127', pressed: on ? 'true' : 'false', favLabel: on ? 'הסרה מהמועדפים' : 'שמירה במועדפים',
+        toggle: () => this.setState({ favs: { ...favs, [d.id]: !on } }) };
+    });
+    return { dresses, cats: ['ערב', 'כלה', 'בת מצווה', 'חינה', 'אירוסין'] };
+  }
+}
+return Component;
+})() };
+window.__DEF["Catalog"] = { title: "קטלוג וסינון", cls: (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { chip: 'הכל', favs: { silver: true }, showFilter: false, sizes: { '36': true, '38': true } }; }
+  renderVals() {
+    const s = this.state;
+    const chips = ['הכל', 'ערב', 'כלה', 'בת מצווה', 'חינה', 'אירוסין'].map((label) => {
+      const on = s.chip === label;
+      return { label, sel: on ? 'true' : 'false', bg: on ? '#782345' : '#FFFFFF', color: on ? '#FFFFFF' : '#242127', border: on ? '#782345' : '#8A838E', pick: () => this.setState({ chip: label }) };
+    });
+    const sizes = ['34', '36', '38', '40', '42', '44', 'S', 'M', 'L', 'XL'].map((label) => {
+      const on = !!s.sizes[label];
+      return { label, sel: on ? 'true' : 'false', bg: on ? '#782345' : '#FFFFFF', color: on ? '#FFFFFF' : '#242127', border: on ? '#782345' : '#8A838E', pick: () => this.setState({ sizes: { ...s.sizes, [label]: !on } }) };
+    });
+    const base = [
+      { id: 'silver', name: 'שמלת ערב נוצצת', price: 550, size: 38, city: 'תל אביב', img: 'assets/d_silver.jpg' },
+      { id: 'mauve', name: 'שמלת סאטן מוקה', price: 450, size: 36, city: 'רמת גן', img: 'assets/d_mauve.jpg' },
+      { id: 'champ', name: 'שמלת סאטן שמפניה', price: 480, size: 38, city: 'הרצליה', img: 'assets/d_champ.jpg' },
+      { id: 'black', name: 'שמלה שחורה קלאסית', price: 380, size: 38, city: 'פתח תקווה', img: 'assets/d_black.jpg' },
+      { id: 'pink', name: 'שמלת פוקסיה עם שסע', price: 420, size: 36, city: 'ראשון לציון', img: 'assets/d_pink.jpg' },
+      { id: 'yellow', name: 'שמלת שיפון לימון', price: 320, size: 38, city: 'חולון', img: 'assets/d_yellow.jpg' },
+      { id: 'noir', name: 'שמלת סטרפלס שחורה', price: 450, size: 36, city: 'גבעתיים', img: 'assets/d_noir.jpg' },
+      { id: 'lilac', name: 'שמלת וולנים לילך', price: 400, size: 36, city: 'רחובות', img: 'assets/d_lilac.jpg' }
+    ];
+    const dresses = base.map((d) => {
+      const on = !!s.favs[d.id];
+      return { ...d, fill: on ? '#782345' : 'none', stroke: on ? '#782345' : '#242127', pressed: on ? 'true' : 'false', favLabel: on ? 'הסרה מהמועדפים' : 'שמירה במועדפים',
+        toggle: () => this.setState({ favs: { ...s.favs, [d.id]: !on } }) };
+    });
+    return {
+      chips, sizes, dresses, showFilter: s.showFilter,
+      openFilter: () => this.setState({ showFilter: true }),
+      closeFilter: () => this.setState({ showFilter: false }),
+      resetFilter: () => this.setState({ sizes: {} })
+    };
+  }
+}
+return Component;
+})() };
+window.__DEF["Swipe"] = { title: "Swipe", cls: (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 0, saved: 0, last: '' }; }
+  renderVals() {
+    const deck = [
+      { name: 'שמלת סאטן ורוד עתיק', price: 550, size: '36–38', city: 'תל אביב', img: 'assets/swipe.jpg' },
+      { name: 'שמלת סאטן שמפניה', price: 480, size: 38, city: 'הרצליה', img: 'assets/d_champ.jpg' },
+      { name: 'שמלת סטרפלס שחורה', price: 450, size: 36, city: 'גבעתיים', img: 'assets/d_noir.jpg' },
+      { name: 'שמלת וולנים לילך', price: 400, size: 36, city: 'רחובות', img: 'assets/d_lilac.jpg' }
+    ];
+    const s = this.state;
+    const card = deck[s.i] || deck[0];
+    const hint = s.last === 'saved' ? 'נשמר במועדפים' : s.last === 'skip' ? 'דילגת. שמלות שדילגת עליהן לא נמחקות מהמועדפים.' : 'החליקי ימינה לשמירה ושמאלה לדילוג, או השתמשי בכפתורים.';
+    return {
+      hasCard: s.i < deck.length, done: s.i >= deck.length, saved: s.saved, hint,
+      card: { ...card, aria: card.name + ', ' + card.price + ' ₪ לאירוע, מידה ' + card.size + '. לפרטים' },
+      skip: () => this.setState({ i: s.i + 1, last: 'skip' }),
+      save: () => this.setState({ i: s.i + 1, saved: s.saved + 1, last: 'saved' }),
+      restart: () => this.setState({ i: 0, saved: 0, last: '' })
+    };
+  }
+}
+return Component;
+})() };
+window.__DEF["Dress"] = { title: "פרטי שמלה", cls: (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { p: 0, fav: true }; }
+  renderVals() {
+    const s = this.state;
+    const photos = ['assets/detail.jpg', 'assets/d_silver.jpg'];
+    const dots = photos.map((_, i) => ({ label: 'תמונה ' + (i + 1) + ' מתוך ' + photos.length, w: i === s.p ? '22px' : '8px', bg: i === s.p ? '#FFFFFF' : 'rgba(255,255,255,0.6)', pick: () => this.setState({ p: i }) }));
+    return {
+      photo: photos[s.p], photoAlt: s.p === 0 ? 'שמלת פאייטים כסופה, מבט קרוב' : 'שמלת פאייטים כסופה, מבט מלא', dots,
+      favFill: s.fav ? '#782345' : 'none', favStroke: s.fav ? '#782345' : '#242127', favPressed: s.fav ? 'true' : 'false', favLabel: s.fav ? 'הסרה מהמועדפים' : 'שמירה במועדפים',
+      toggleFav: () => this.setState({ fav: !s.fav })
+    };
+  }
+}
+return Component;
+})() };
+window.__DEF["Dates"] = { title: "בחירת תאריכים", cls: (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { start: 22, end: 24 }; }
+  renderVals() {
+    const s = this.state;
+    const booked = { 8: 1, 9: 1, 10: 1 };
+    const buffer = { 7: 1, 11: 1 };
+    const names = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+    const heads = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'].map((x, i) => ({ s: x, full: names[i] }));
+    const pickDay = (d) => {
+      if (!s.start || s.end) return this.setState({ start: d, end: null });
+      if (d < s.start) return this.setState({ start: d, end: null });
+      this.setState({ end: d });
+    };
+    const lo = s.start, hi = s.end || s.start;
+    let clash = false;
+    if (lo && s.end) for (let d = lo; d <= hi; d++) if (booked[d] || buffer[d]) clash = true;
+    const cells = [];
+    for (let i = 0; i < 5; i++) cells.push({ n: '', disabled: true, hidden: 'true', aria: '', bg: 'transparent', color: '#242127', border: 'none', weight: 400, deco: 'none', pick: null });
+    for (let d = 1; d <= 31; d++) {
+      const isB = !!booked[d], isBuf = !!buffer[d];
+      const edge = d === s.start || d === s.end;
+      const inR = s.end && d > lo && d < hi;
+      let bg = '#FFFFFF', color = '#242127', border = 'none', weight = 400, deco = 'none', state = 'זמין';
+      if (isB) { bg = '#F6F5F7'; color = '#6B6470'; deco = 'line-through'; state = 'תפוס'; }
+      else if (isBuf) { border = '1.5px dashed #6B6470'; color = '#6B6470'; state = 'הכנה וניקוי, לא זמין'; }
+      if (inR) { bg = '#E99BAA'; color = '#242127'; weight = 600; state = 'בתוך הטווח שנבחר'; }
+      if (edge) { bg = '#782345'; color = '#FFFFFF'; weight = 700; border = 'none'; state = d === s.start ? 'תאריך התחלה' : 'תאריך החזרה'; }
+      cells.push({ n: d, disabled: isB || isBuf, hidden: 'false', aria: d + ' בינואר, ' + state, bg, color, border, weight, deco, pick: () => pickDay(d) });
+    }
+    const days = s.end ? s.end - s.start + 1 : 0;
+    const extraDays = Math.max(0, days - 3);
+    const extraCost = extraDays * 80;
+    const valid = !!s.end && !clash && days <= 7;
+    const error = clash ? 'הטווח כולל ימים תפוסים או ימי הכנה. בחרי טווח אחר.' : days > 7 ? 'אפשר להשכיר עד 7 ימים.' : '';
+    return {
+      heads, cells, days, extraDays, extraCost, hasExtra: extraDays > 0,
+      hasRange: valid, needEnd: !!s.start && !s.end, hasError: !!error, error,
+      rangeText: valid ? s.start + '–' + s.end + ' בינואר 2027' : '',
+      total: valid ? 550 + extraCost : 0,
+      nextHref: valid ? 'Summary.dc.html' : '#', nextDisabled: valid ? 'false' : 'true', nextBg: valid ? '#782345' : '#B0A9B4'
+    };
+  }
+}
+return Component;
+})() };
+window.__DEF["Summary"] = { title: "סיכום בקשה", cls: (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { agree: false }; }
+  renderVals() {
+    const a = this.state.agree;
+    return {
+      agree: a, toggle: () => this.setState({ agree: !a }),
+      href: a ? 'Sent.dc.html' : '#', disabled: a ? 'false' : 'true', bg: a ? '#782345' : '#B0A9B4'
+    };
+  }
+}
+return Component;
+})() };
+window.__DEF["Sent"] = { title: "בקשה נשלחה", cls: (function () {
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+return Component;
+})() };
+window.__DEF["Orders"] = { title: "הזמנות", cls: (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'rent' }; }
+  renderVals() {
+    const tab = this.state.tab;
+    const tabs = [{ id: 'rent', label: 'שכרתי' }, { id: 'lend', label: 'השכרתי' }].map((t) => {
+      const on = t.id === tab;
+      return { ...t, sel: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', color: on ? '#782345' : '#6B6470', shadow: on ? '0 1px 4px rgba(36,33,39,0.12)' : 'none', pick: () => this.setState({ tab: t.id }) };
+    });
+    const st = {
+      pay: { sBg: '#F3DCE0', sColor: '#782345' },
+      wait: { sBg: '#FBF1DC', sColor: '#7D5400' },
+      ok: { sBg: '#E3F0E8', sColor: '#32664E' }
+    };
+    const rent = [
+      { ...st.pay, status: 'אושרה · ממתינה לתשלום', name: 'שמלת ערב נוצצת', meta: '22–24 בינואר 2027 · נועה, תל אביב', next: 'לתשלום עד 18:40 היום', href: 'OrderPay.dc.html', img: 'assets/d_silver.jpg' },
+      { ...st.wait, status: 'ממתינה לאישור', name: 'שמלת סאטן מוקה', meta: '5–7 בפברואר 2027 · שירה, רמת גן', next: 'שירה עונה עד מחר 16:00', href: 'OrderPay.dc.html', img: 'assets/d_mauve.jpg' }
+    ];
+    const lend = [
+      { ...st.wait, status: 'בקשה חדשה', name: 'שמלת פוקסיה עם שסע', meta: '29–31 בינואר 2027 · מאיה מחולון', next: 'לענות עד מחר 14:00', href: 'LenderRequest.dc.html', img: 'assets/d_pink.jpg' },
+      { ...st.ok, status: 'שולמה · בתיאום מסירה', name: 'שמלת שיפון לימון', meta: '12–14 בינואר 2027 · דנה, ירושלים', next: 'לתאם מסירה בצ׳אט', href: 'LenderRequest.dc.html', img: 'assets/d_yellow.jpg' }
+    ];
+    return { tabs, cards: tab === 'rent' ? rent : lend };
+  }
+}
+return Component;
+})() };
+window.__DEF["OrderPay"] = { title: "הזמנה ותשלום", cls: (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { phase: 'pay', pm: 'card' }; }
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    const s = this.state;
+    const done = s.phase === 'done';
+    const raw = [
+      { label: 'הבקשה נשלחה', note: '14 בדצמבר', state: 'done' },
+      { label: 'נועה אישרה', note: '14 בדצמבר', state: 'done' },
+      { label: 'תשלום', note: 'עד היום 18:40', state: 'now' },
+      { label: 'תיאום מסירה', note: '', state: 'next' },
+      { label: 'מסירה', note: '22 בינואר', state: 'next' },
+      { label: 'החזרה', note: '24 בינואר', state: 'next' }
+    ];
+    const steps = raw.map((r, i) => ({
+      label: r.label, note: r.note, mark: r.state === 'done' ? '✓' : String(i + 1),
+      dotBg: r.state === 'done' ? '#32664E' : r.state === 'now' ? '#782345' : '#FFFFFF',
+      dotBorder: r.state === 'next' ? '1.5px solid #8A838E' : 'none', weight: r.state === 'now' ? 700 : 400
+    })).map((x) => x.dotBg === '#FFFFFF' ? { ...x, mark: '' } : x);
+    const methods = [{ id: 'card', label: 'כרטיס אשראי' }, { id: 'bit', label: 'bit' }, { id: 'apple', label: 'Apple Pay' }, { id: 'google', label: 'Google Pay' }].map((m) => {
+      const on = m.id === s.pm;
+      return { ...m, on, border: on ? '#782345' : '#8A838E', bg: on ? '#FAF0F1' : '#FFFFFF', pick: () => this.setState({ pm: m.id }) };
+    });
+    const loading = s.phase === 'loading';
+    return {
+      steps, methods, done, notDone: !done, loading,
+      payLabel: loading ? 'מעבד תשלום…' : 'לתשלום 550 ₪', payBg: loading ? '#B0A9B4' : '#782345',
+      pay: () => { if (loading) return; this.setState({ phase: 'loading' }); this.t = setTimeout(() => this.setState({ phase: 'done' }), 1200); }
+    };
+  }
+}
+return Component;
+})() };
+window.__DEF["Favorites"] = { title: "מועדפים", cls: (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { removed: {} }; }
+  renderVals() {
+    const r = this.state.removed;
+    const all = [
+      { id: 'silver', name: 'שמלת ערב נוצצת', price: 550, img: 'assets/d_silver.jpg', avail: 'זמינה ב-22–24 בינואר', ok: true },
+      { id: 'champ', name: 'שמלת סאטן שמפניה', price: 480, img: 'assets/d_champ.jpg', avail: 'זמינה ב-22–24 בינואר', ok: true },
+      { id: 'noir', name: 'שמלת סטרפלס שחורה', price: 450, img: 'assets/d_noir.jpg', avail: 'תפוסה בתאריכים שלך', ok: false },
+      { id: 'yellow', name: 'שמלת שיפון לימון', price: 320, img: 'assets/d_yellow.jpg', avail: 'הפרסום הושהה', ok: false }
+    ].filter((d) => !r[d.id]);
+    const items = all.map((d) => ({ ...d, availColor: d.ok ? '#32664E' : '#6B6470', opacity: d.ok ? 1 : 0.55, remove: () => this.setState({ removed: { ...r, [d.id]: true } }) }));
+    return { items, hasItems: items.length > 0, empty: items.length === 0, countText: items.length + ' שמלות שמורות' };
+  }
+}
+return Component;
+})() };
+window.__DEF["Profile"] = { title: "פרופיל אישי", cls: (function () {
+class Component extends DCLogic {
+  renderVals() {
+    const items = [
+      { label: 'הארון שלי', badge: '3 שמלות', href: 'Closet.dc.html', d: 'M12 4a2 2 0 1 1 2 2c-1 0-2 .7-2 2l9 6.5a1 1 0 0 1-.6 1.8H3.6a1 1 0 0 1-.6-1.8L12 8' },
+      { label: 'ההזמנות שלי', badge: '1 לתשלום', href: 'Orders.dc.html', d: 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18' },
+      { label: 'תשלומים והכנסות', badge: '', href: '#', d: 'M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 10h20' },
+      { label: 'התראות', badge: '', href: '#', d: 'M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0' },
+      { label: 'פרטיות ומחיקת חשבון', badge: '', href: '#', d: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' },
+      { label: 'הצהרת נגישות', badge: '', href: '#', d: 'M12 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM4 8l8 1 8-1M12 9v5l-3 8M12 14l3 8' },
+      { label: 'עזרה ודיווח', badge: '', href: '#', d: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01' },
+      { label: 'יציאה', badge: '', href: 'Main.dc.html', d: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9' }
+    ].map((x) => ({ ...x, color: x.label === 'יציאה' ? '#A33343' : '#242127' }));
+    return { items };
+  }
+}
+return Component;
+})() };
+window.__DEF["LenderRequest"] = { title: "בקשה נכנסת למשכירה", cls: (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { status: 'pending', ask: null }; }
+  renderVals() {
+    const s = this.state;
+    const approve = s.ask === 'approve';
+    return {
+      isPending: s.status === 'pending', isApproved: s.status === 'approved', isDeclined: s.status === 'declined', isDone: s.status !== 'pending',
+      confirming: !!s.ask,
+      confirmTitle: approve ? 'לאשר את הבקשה של מאיה?' : 'לדחות את הבקשה?',
+      confirmText: approve ? 'אחרי האישור למאיה יש 12 שעות לשלם. בקשות אחרות לאותם תאריכים יידחו אוטומטית אחרי התשלום.' : 'מאיה תקבל הודעה שהבקשה נדחתה. אפשר להוסיף סיבה בצ׳אט.',
+      confirmBtn: approve ? 'אישור' : 'דחייה',
+      askApprove: () => this.setState({ ask: 'approve' }),
+      askDecline: () => this.setState({ ask: 'decline' }),
+      cancel: () => this.setState({ ask: null }),
+      confirm: () => this.setState({ status: approve ? 'approved' : 'declined', ask: null })
+    };
+  }
+}
+return Component;
+})() };
+window.__DEF["Closet"] = { title: "הארון שלי", cls: (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'all' }; }
+  renderVals() {
+    const tab = this.state.tab;
+    const all = [
+      { st: 'active', status: 'פעילה · בקשה חדשה', sBg: '#FBF1DC', sColor: '#7D5400', name: 'שמלת פוקסיה עם שסע', meta: '420 ₪ לאירוע · 36 צפיות השבוע', a1: 'לבקשה', href1: 'LenderRequest.dc.html', a3: 'השהיה', img: 'assets/d_pink.jpg' },
+      { st: 'active', status: 'פעילה · מושכרת 12–14.1', sBg: '#E3F0E8', sColor: '#32664E', name: 'שמלת שיפון לימון', meta: '320 ₪ לאירוע · יום הכנה לפני ואחרי', a1: 'יומן', href1: '#', a3: 'השהיה', img: 'assets/d_yellow.jpg' },
+      { st: 'draft', status: 'טיוטה · חסרות תמונות', sBg: '#F6F5F7', sColor: '#242127', name: 'שמלת וולנים לילך', meta: 'נשמרה אתמול · 2 מתוך 5 שלבים', a1: 'המשך עריכה', href1: 'Publish.dc.html', a3: 'מחיקה', img: 'assets/d_lilac.jpg' }
+    ];
+    const tabs = [{ id: 'all', label: 'הכל (3)' }, { id: 'active', label: 'פעילות (2)' }, { id: 'draft', label: 'טיוטות (1)' }, { id: 'paused', label: 'מושהות (0)' }].map((t) => {
+      const on = t.id === tab;
+      return { ...t, sel: on ? 'true' : 'false', bg: on ? '#782345' : '#FFFFFF', color: on ? '#FFFFFF' : '#242127', border: on ? '#782345' : '#8A838E', pick: () => this.setState({ tab: t.id }) };
+    });
+    return { tabs, items: tab === 'all' ? all : all.filter((x) => x.st === tab) };
+  }
+}
+return Component;
+})() };
+window.__DEF["Publish"] = { title: "פרסום – מחיר ותנאים", cls: (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { price: '420', clean: 'incl' }; }
+  renderVals() {
+    const s = this.state;
+    const n = parseInt(String(s.price).replace(/[^0-9]/g, ''), 10) || 0;
+    const bad = n < 50 || n > 5000;
+    const feeAg = Math.round(n * 100 * 0.18);
+    const fmt = (ag) => (ag / 100).toLocaleString('he-IL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const cleaning = [{ id: 'incl', label: 'ניקוי כלול, אני דואגת לו' }, { id: 'renter', label: 'השוכרת מחזירה אחרי ניקוי יבש' }].map((c) => {
+      const on = c.id === s.clean;
+      return { ...c, on, border: on ? '#782345' : '#8A838E', bg: on ? '#FAF0F1' : '#FFFFFF', pick: () => this.setState({ clean: c.id }) };
+    });
+    return {
+      price: s.price, setPrice: (e) => this.setState({ price: e.target.value }),
+      priceError: bad, priceBorder: bad ? '#A33343' : '#8A838E',
+      priceText: fmt(n * 100), fee: fmt(feeAg), net: fmt(n * 100 - feeAg), cleaning
+    };
+  }
+}
+return Component;
+})() };
+window.__DEF["BottomNav"] = { title: "תפריט תחתון", cls: (function () {
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const base = [
+      { id: 'home', label: 'בית', href: 'Home.dc.html', d: 'M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10' },
+      { id: 'search', label: 'חיפוש', href: 'Catalog.dc.html', d: 'M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM21 21l-4.35-4.35' },
+      { id: 'swipe', label: 'Swipe', href: 'Swipe.dc.html', d: 'M9 3h9a2 2 0 0 1 2 2v12M6 7h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z' },
+      { id: 'fav', label: 'מועדפים', href: 'Favorites.dc.html', d: 'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z' },
+      { id: 'me', label: 'אישי', href: 'Profile.dc.html', d: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z' }
+    ];
+    const items = base.map((b) => {
+      const on = b.id === active;
+      return { ...b, color: on ? '#782345' : '#6B6470', weight: on ? 600 : 400, pill: on ? '#F3DCE0' : 'transparent', current: on ? 'page' : 'false' };
+    });
+    return { items };
+  }
+}
+return Component;
+})() };
+</script>
+</body>
+</html>
